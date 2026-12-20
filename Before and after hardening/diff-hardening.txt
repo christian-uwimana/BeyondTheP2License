@@ -1,0 +1,23 @@
+Before: C:\Users\PC\tenant-data\snapshots\2026-12-20-before-hardening
+After:  C:\Users\PC\tenant-data\snapshots\2026-12-20-after-hardening
+
+=== 1. Apps added or removed ===
+
+=== 2. App credentials added or removed ===
+  hr-sync: client secret removed
+  mail-archive: client secret removed
+
+=== 3. Microsoft Graph application permissions added or removed ===
+  removed: fin-sync -> AppRoleAssignment.ReadWrite.All
+
+=== 4. Delegated permission grants added, removed or changed ===
+  removed: team-calendar -> Calendars.ReadWrite Mail.Send (for every user)
+
+=== 5. Directory role assignments added or removed ===
+  removed: (name withheld) -> Global Administrator
+
+=== 6. Conditional Access policies added, removed or changed ===
+
+=== 7. Summary ===
+Differences found: 5
+The snapshots show what changed. They don't show who changed it or when, and a role switched on and off between two snapshots doesn't appear at all.

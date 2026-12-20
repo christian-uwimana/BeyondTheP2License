@@ -1,0 +1,94 @@
+
+=== 1. Who holds Global Administrator right now ===
+
+Who                                         Type             How
+---                                         ----             ---
+System Administrator                        user             permanent
+Emergency Access 01                         user             permanent
+Emergency Access 02                         user             permanent
+ProvisioningHealthPME                       servicePrincipal permanent
+managedenvironments-ar-tenant-connector-ame servicePrincipal permanent
+MCAPSGov-AutomationApp                      servicePrincipal permanent
+NotForUseBreakGlass                         user             permanent
+MCAPSGovernance-AutomationApp               servicePrincipal permanent
+emergency1                                  user             permanent
+
+
+=== 2. Who is eligible to switch it on through PIM ===
+
+Who                        Type
+---                        ----
+Chris (Standing Admin)     user
+Chris (Just-in-Time Admin) user
+
+
+=== 3. Members of any group that holds it ===
+No group holds Global Administrator.
+
+=== 4. How each Global Administrator can sign in ===
+
+UserPrincipalName                               IsMfaRegistered Methods
+-----------------                               --------------- -------
+chris.jit@████████████████.onmicrosoft.com                 True passKeyDeviceBoundAuthenticator
+chris.standing@████████████████.onmicrosoft.com            True passKeyDeviceBoundAuthenticator
+ea.01@████████████████.onmicrosoft.com                     True passKeyDeviceBoundAuthenticator, temporaryAccessPass
+ea.02@████████████████.onmicrosoft.com                     True passKeyDeviceBoundAuthenticator, temporaryAccessPass
+ms-breakglass@████████████████.onmicrosoft.com            False 
+admin@████████████████.onmicrosoft.com                     True passKeyDeviceBoundAuthenticator, softwareOneTimePasscode
+emergency1@████████████████.onmicrosoft.com               False 
+
+
+=== 5. Conditional Access: is each policy on, and who does it leave out? ===
+
+Policy                                                                      State                             LeavesOutUsers                     LeavesOutGroups
+------                                                                      -----                             --------------                     ---------------
+Multifactor authentication for Microsoft partners and vendors               enabled                           System Administrator               
+Reauthentication on signin risk for Microsoft partners and vendors          enabled                           System Administrator               
+Security info registration for Microsoft partners and vendors               enabledForReportingButNotEnforced zentocontoso, System Administrator 
+Mdium or High require MFA Entra ID                                          disabled                          System Administrator               
+Block Bob on android if High Risk                                           enabledForReportingButNotEnforced                                    
+Block legacy authentication                                                 enabledForReportingButNotEnforced System Administrator               
+Apply TOU for Makerting Promo                                               disabled                                                             
+MFAA                                                                        disabled                          System Administrator               
+Combined Security Info Registration on Trusted Networks.                    disabled                          NotForUseBreakGlass                
+android/ios                                                                 disabled                                                             
+Sign in frequency.                                                          enabledForReportingButNotEnforced                                    
+Enforce ToU.                                                                disabled                                                             
+Part C                                                                      enabledForReportingButNotEnforced System Administrator               
+Operations – Exchange 4h reauth                                             enabledForReportingButNotEnforced                                    
+1 All Employees - Require MFA                                               enabledForReportingButNotEnforced System Administrator               Emergency Access Accounts
+2 All Employees - Block legacy authentication                               enabledForReportingButNotEnforced                                    EmergencyAccess
+3 All Employees - MFA for medium and high sign-in risk                      enabledForReportingButNotEnforced System Administrator               Emergency Access Accounts
+4 All Employees - Risk remediation for high user risk                       enabledForReportingButNotEnforced System Administrator               Emergency Access Accounts
+5 Admins - Require phishing-resistant MFA                                   enabledForReportingButNotEnforced System Administrator               Emergency Access Accounts
+Secure password change on high user risk for Microsoft partners and vendors enabled                           System Administrator               
+Multifactor authentication for Microsoft partners and vendors               enabled                                                              
+Security info registration for Microsoft partners and vendors               enabledForReportingButNotEnforced System Administrator               
+
+
+=== 6. Roles that can create or take over a Global Administrator ===
+
+Role                            How      Who                       Type
+----                            ---      ---                       ----
+Privileged Role Administrator   eligible IT Platform Team          group
+Application Administrator       active   Uwimana Christian (Admin) user
+Cloud Application Administrator active   Chris (App Operations)    user
+
+
+=== 7. Apps that can make themselves Global Administrator ===
+
+App                                         Permission
+---                                         ----------
+ProvisioningHealthPME                       RoleManagement.ReadWrite.Directory
+managedenvironments-ar-tenant-connector-ame RoleManagement.ReadWrite.Directory
+MCAPSGov-AutomationApp                      RoleManagement.ReadWrite.Directory
+
+
+=== 8. Who owns those apps (an owner can act as the app) ===
+ProvisioningHealthPME: registered outside this tenant, owners not visible here
+managedenvironments-ar-tenant-connector-ame: registered outside this tenant, owners not visible here
+MCAPSGov-AutomationApp: registered outside this tenant, owners not visible here
+
+=== 9. Summary ===
+Hold Global Administrator right now: 9 (people: 5, apps: 4)
+Can become Global Administrator by any route above, each counted once: 14

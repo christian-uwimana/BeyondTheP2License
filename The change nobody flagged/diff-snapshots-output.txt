@@ -1,0 +1,21 @@
+Before: .\snapshots\2026-12-20-before
+After:  .\snapshots\2026-12-20
+
+=== 1. Apps added or removed ===
+  added: payroll-export
+
+=== 2. App credentials added or removed ===
+  payroll-export: client secret added, ends 2027-03-20
+
+=== 3. Microsoft Graph application permissions added or removed ===
+  added: payroll-export -> User.Read.All
+
+=== 4. Delegated permission grants added, removed or changed ===
+
+=== 5. Directory role assignments added or removed ===
+
+=== 6. Conditional Access policies added, removed or changed ===
+
+=== 7. Summary ===
+Differences found: 3
+The snapshots show what changed. They don't show who changed it or when, and a role switched on and off between two snapshots doesn't appear at all.

@@ -1,0 +1,49 @@
+Watching the audit log from 05:53:12 for 40 minutes. Leave this window open.
+05:56:00  chris.appops   Create application – Certificates and secrets management   ->  payroll-export  (appeared within 2.3 min)
+05:56:01  chris.appops   Add application  ->  payroll-export  (appeared within 2.3 min)
+05:56:02  chris.appops   Add service principal  ->  payroll-export  (appeared within 2.3 min)
+05:58:49  chris.appops   Update service principal  ->  payroll-export  (appeared within 1.5 min)
+05:58:50  chris.appops   Update application – Certificates and secrets management   ->  payroll-export  (appeared within 1.5 min)
+05:58:50  chris.appops   Update application  ->  payroll-export  (appeared within 1.5 min)
+06:00:15  chris.appops   Update service principal  ->  payroll-export  (appeared within 2.1 min)
+06:00:15  chris.appops   Update application  ->  payroll-export  (appeared within 2.1 min)
+06:00:49  chris.appops   Update service principal  ->  payroll-export  (appeared within 1.6 min)
+06:00:49  chris.appops   Update application  ->  payroll-export  (appeared within 1.6 min)
+06:06:56  chris.jit      Add app role assignment to service principal  ->  Microsoft Graph, 2d5bc70a-411f-47d9-be2a-271aab81afb6  (appeared within 1.6 min)
+06:06:56  chris.jit      Add app role assignment grant to user  ->  payroll-export  (appeared within 1.6 min)
+06:06:56  chris.jit      Consent to application  ->  payroll-export  (appeared within 1.6 min)
+06:07:37  chris.jit      Process role removal request  ->  Global Administrator, Testinggggg, Testinggggg, Chris (Just-in-Time Admin)  (appeared within 2.9 min)
+06:05:53  chris.jit      Add member to role requested (PIM activation)  ->  Global Administrator, Testinggggg, Testinggggg, Chris (Just-in-Time Admin)  (appeared within 8.7 min)
+06:05:59  chris.jit      Add member to role completed (PIM activation)  ->  Global Administrator, Testinggggg, Testinggggg, Chris (Just-in-Time Admin)  (appeared within 8.6 min)
+06:13:21  chris.jit      Remove member from role requested (PIM deactivate)  ->  Global Administrator, Testinggggg, Testinggggg, Chris (Just-in-Time Admin)  (appeared within 2.3 min)
+06:13:28  chris.jit      Remove member from role completed (PIM deactivate)  ->  Global Administrator, Testinggggg, Testinggggg, Chris (Just-in-Time Admin)  (appeared within 2.2 min)
+06:10:44  chris.jit      Process role removal request  ->  Global Administrator, Testinggggg, Testinggggg, Chris (Just-in-Time Admin)  (appeared within 5.9 min)
+
+=== Timeline of the test ===
+
+Time     Who          Activity                                                  Target                                                                     Result  SeenWithinMin
+----     ---          --------                                                  ------                                                                     ------  -------------
+05:56:00 chris.appops Create application – Certificates and secrets management  payroll-export                                                             success          2.30
+05:56:01 chris.appops Add application                                           payroll-export                                                             success          2.30
+05:56:02 chris.appops Add service principal                                     payroll-export                                                             success          2.30
+05:58:49 chris.appops Update service principal                                  payroll-export                                                             success          1.50
+05:58:50 chris.appops Update application – Certificates and secrets management  payroll-export                                                             success          1.50
+05:58:50 chris.appops Update application                                        payroll-export                                                             success          1.50
+06:00:15 chris.appops Update service principal                                  payroll-export                                                             success          2.10
+06:00:15 chris.appops Update application                                        payroll-export                                                             success          2.10
+06:00:49 chris.appops Update application                                        payroll-export                                                             success          1.60
+06:00:49 chris.appops Update service principal                                  payroll-export                                                             success          1.60
+06:05:53 chris.jit    Add member to role requested (PIM activation)             Global Administrator, Testinggggg, Testinggggg, Chris (Just-in-Time Admin) success          8.70
+06:05:59 chris.jit    Add member to role completed (PIM activation)             Global Administrator, Testinggggg, Testinggggg, Chris (Just-in-Time Admin) success          8.60
+06:06:56 chris.jit    Add app role assignment to service principal              Microsoft Graph, 2d5bc70a-411f-47d9-be2a-271aab81afb6                      success          1.60
+06:06:56 chris.jit    Add app role assignment grant to user                     payroll-export                                                             success          1.60
+06:06:56 chris.jit    Consent to application                                    payroll-export                                                             success          1.60
+06:07:37 chris.jit    Process role removal request                              Global Administrator, Testinggggg, Testinggggg, Chris (Just-in-Time Admin) failure          2.90
+06:10:44 chris.jit    Process role removal request                              Global Administrator, Testinggggg, Testinggggg, Chris (Just-in-Time Admin) failure          5.90
+06:13:21 chris.jit    Remove member from role requested (PIM deactivate)        Global Administrator, Testinggggg, Testinggggg, Chris (Just-in-Time Admin) success          2.30
+06:13:28 chris.jit    Remove member from role completed (PIM deactivate)        Global Administrator, Testinggggg, Testinggggg, Chris (Just-in-Time Admin) success          2.20
+
+
+=== Summary ===
+Events from the test: 19. Other events in the same window, not shown: 30.
+Time to appear in the audit log through Microsoft Graph (checked once a minute): fastest 1.5 min, slowest 8.7 min, average 2.9 min.

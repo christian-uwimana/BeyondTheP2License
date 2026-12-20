@@ -1,0 +1,42 @@
+// agent-queries.kql
+// Run in the Log Analytics workspace that receives the Entra diagnostic logs.
+// Replace AGENT-APP-ID with the Application (client) ID of helpdesk-agent.
+
+// 1. Every Microsoft Graph request the agent made, and how long each took to reach the workspace
+MicrosoftGraphActivityLogs
+| where TimeGenerated > ago(1d)
+| where AppId == "AGENT-APP-ID"
+| project TimeGenerated, RequestMethod, RequestUri, ResponseStatusCode,
+          MinutesToArrive = round(datetime_diff('second', ingestion_time(), TimeGenerated) / 60.0, 1)
+| order by TimeGenerated asc
+
+// 2. Each request joined to the sign-in that issued its token, as run for screenshot 7
+//    Note: SignInTime here is the sign-in record's TimeGenerated, which is when Log Analytics
+//    received the record, not when the sign-in happened. Query 3 shows the real sign-in time.
+MicrosoftGraphActivityLogs
+| where TimeGenerated > ago(1d)
+| where AppId == "AGENT-APP-ID"
+| join kind=leftouter (
+    AADServicePrincipalSignInLogs
+    | where TimeGenerated > ago(2d)
+    | project UniqueTokenIdentifier, SignInTime = TimeGenerated, ServicePrincipalCredentialThumbprint, ResultType
+  ) on $left.SignInActivityId == $right.UniqueTokenIdentifier
+| project TimeGenerated, RequestMethod, ResponseStatusCode, SignInTime, ServicePrincipalCredentialThumbprint, ResultType
+| order by TimeGenerated asc
+
+// 3. Corrected version of query 2, as run for screenshot 8: three times for each sign-in
+//    SignInTime (CreatedDateTime) is when the sign-in happened.
+//    SignInRecordArrived (TimeGenerated) is when Log Analytics received the sign-in record.
+//    TokenIssuedAt comes from the Graph activity log; in this test it read 5 minutes before the sign-in.
+MicrosoftGraphActivityLogs
+| where TimeGenerated > ago(2d)
+| where AppId == "AGENT-APP-ID"
+| join kind=leftouter (
+    AADServicePrincipalSignInLogs
+    | where TimeGenerated > ago(3d)
+    | project UniqueTokenIdentifier, SignInTime = CreatedDateTime, SignInRecordArrived = TimeGenerated,
+              ServicePrincipalCredentialThumbprint, ResultType
+  ) on $left.SignInActivityId == $right.UniqueTokenIdentifier
+| project RequestTime = TimeGenerated, RequestMethod, ResponseStatusCode, TokenIssuedAt, SignInTime,
+          SignInRecordArrived, ServicePrincipalCredentialThumbprint, ResultType
+| order by RequestTime asc

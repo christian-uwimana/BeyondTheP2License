@@ -1,0 +1,263 @@
+
+=== 1. Scoring rules ===
++5  Holds Global Administrator, or a Microsoft Graph permission that lets it grant itself
+    Global Administrator (RoleManagement.ReadWrite.Directory, AppRoleAssignment.ReadWrite.All)
++3  Otherwise, holds another high-impact Microsoft Graph application permission
+    (any *.ReadWrite.All, Mail.Read, Mail.ReadWrite, Mail.Send, Files.Read.All,
+    Sites.Read.All, Sites.FullControl.All)
++2  Has delegated permissions granted for every user that can write, send mail,
+    or read mail or files (ReadWrite, AccessAsUser, Mail.*, Files.*, Sites.*)
++2  Is owned by a user who holds no admin role, or by a guest
++1  Has a client secret (a password) rather than only certificates
++1  Has a credential that lasts more than one year (366 days)
++1  Is registered in this tenant and has no owner
++1  Holds a permission but has no sign-in in the last 30 days
+
+=== 2. What was read ===
+App registrations in this tenant:                          49
+Apps with a Microsoft Graph application permission:        13
+Apps with delegated permissions granted for every user:    11
+Apps that hold Global Administrator:                       4
+App sign-in activity report:                               read
+Apps with no recent sign-in in the report, checked in logs: 15 (sign-ins found in logs: 1)
+
+=== 3. Apps ranked by score (highest first) ===
+
+#1  fin-sync  (score 8)
+    +5 holds or can grant itself Global Administrator (AppRoleAssignment.ReadWrite.All)
+    +2 owned by someone with no admin role (Finance Analyst)
+       no active credential
+    +1 no sign-in in the last 30 days (last: none recorded)
+
+#2  hr-sync  (score 8)
+    +3 high-impact Graph permission (User.ReadWrite.All)
+    +2 owned by someone with no admin role (Operations Coordinator)
+    +1 has a client secret
+    +1 credential lasts more than a year (secret, 730 days)
+    +1 no sign-in in the last 30 days (last: none recorded)
+
+#3  managedenvironments-ar-tenant-connector-ame  (score 8)
+    +5 holds or can grant itself Global Administrator (holds Global Administrator; RoleManagement.ReadWrite.Directory)
+       other Graph application permissions, no points (Policy.ReadWrite.ConditionalAccess, Policy.ReadWrite.AuthenticationMethod, RoleManagement.Read.Directory, User.EnableDisableAccount.All, Directory.Read.All and 5 more)
+    +2 delegated permissions granted for every user (AppCertTrustConfiguration.ReadWrite.All, DeviceManagementApps.ReadWrite.All, DeviceManagementConfiguration.ReadWrite.All, DeviceManagementManagedDevices.ReadWrite.All, DeviceManagementRBAC.ReadWrite.All and 14 more)
+       registered outside this tenant: owners and credentials not visible here
+    +1 no sign-in in the last 30 days (last: 2026-05-25)
+
+#4  ProvisioningHealthPME  (score 8)
+    +5 holds or can grant itself Global Administrator (holds Global Administrator; RoleManagement.ReadWrite.Directory)
+       other Graph application permissions, no points (Policy.ReadWrite.ConditionalAccess, Policy.ReadWrite.AuthenticationMethod, RoleManagement.Read.Directory, User.EnableDisableAccount.All, Directory.Read.All and 4 more)
+    +2 delegated permissions granted for every user (AppCertTrustConfiguration.ReadWrite.All, CloudPC.ReadWrite.All, DeviceManagementApps.ReadWrite.All, DeviceManagementConfiguration.ReadWrite.All, DeviceManagementManagedDevices.ReadWrite.All and 15 more)
+       registered outside this tenant: owners and credentials not visible here
+    +1 no sign-in in the last 30 days (last: 2026-10-25)
+
+#5  mail-archive  (score 6)
+    +3 high-impact Graph permission (Mail.Read)
+    +1 no owner
+    +1 has a client secret
+    +1 no sign-in in the last 30 days (last: none recorded)
+
+#6  MCAPSGov-AutomationApp  (score 6)
+    +5 holds or can grant itself Global Administrator (holds Global Administrator; RoleManagement.ReadWrite.Directory)
+       other Graph application permissions, no points (RoleManagementPolicy.ReadWrite.Directory, Policy.ReadWrite.ConditionalAccess, Policy.ReadWrite.AuthenticationMethod, RoleEligibilitySchedule.ReadWrite.Directory, RoleManagement.Read.Directory and 6 more)
+       registered outside this tenant: owners and credentials not visible here
+    +1 no sign-in in the last 30 days (last: 2026-08-26)
+
+#7  Other app 1 (name withheld)  (score 6)
+    +3 high-impact Graph permission (IdentityRiskEvent.ReadWrite.All)
+       other Graph application permissions, no points (IdentityRiskEvent.Read.All)
+    +1 no owner
+    +1 has a client secret
+    +1 no sign-in in the last 30 days (last: none recorded)
+
+#8  Other app 2 (name withheld)  (score 6)
+    +3 high-impact Graph permission (User.ReadWrite.All, SecurityActions.ReadWrite.All, EduRoster.ReadWrite.All, DeviceManagementServiceConfig.ReadWrite.All, AdministrativeUnit.ReadWrite.All and 2 more)
+       other Graph application permissions, no points (SecurityEvents.Read.All, User.Read.All, MailboxSettings.ReadWrite)
+    +2 delegated permissions granted for every user (AdministrativeUnit.ReadWrite.All, Calendars.ReadWrite, Calendars.ReadWrite.Shared, CloudPC.ReadWrite.All, Contacts.ReadWrite and 42 more)
+       registered outside this tenant: owners and credentials not visible here
+    +1 no sign-in in the last 30 days (last: none recorded)
+
+#9  MCAPSGovernance-AutomationApp  (score 5)
+    +5 holds or can grant itself Global Administrator (holds Global Administrator)
+       other Graph application permissions, no points (Policy.ReadWrite.ConditionalAccess, Policy.ReadWrite.AuthenticationMethod, Directory.Read.All, Policy.Read.All, Application.Read.All)
+       registered outside this tenant: owners and credentials not visible here
+
+#10  Other app 3 (name withheld)  (score 4)
+    +2 owned by someone with no admin role (a guest account and 2 members with no admin role)
+    +1 has a client secret
+    +1 no sign-in in the last 30 days (last: 2026-09-29)
+
+#11  SharePoint Online Web Client Extensibility  (score 3)
+    +2 delegated permissions granted for every user (Files.Read.All, Files.ReadWrite.All, Tasks.ReadWrite, TeamsAppInstallation.ReadWriteForTeam, TeamsAppInstallation.ReadWriteSelfForTeam and 8 more)
+       registered outside this tenant: owners and credentials not visible here
+    +1 no sign-in in the last 30 days (last: none recorded)
+
+#12  team-calendar  (score 3)
+    +2 delegated permissions granted for every user (Calendars.ReadWrite, Mail.Send)
+       no active credential
+    +1 no sign-in in the last 30 days (last: none recorded)
+
+#13  Other app 4 (name withheld)  (score 3)
+    +2 delegated permissions granted for every user (Application.ReadWrite.All, Directory.ReadWrite.All, User.ReadWrite.All, AgentIdUser.ReadWrite.All, AgentIdUser.ReadWrite.IdentityParentedBy and 8 more)
+       registered outside this tenant: owners and credentials not visible here
+    +1 no sign-in in the last 30 days (last: 2026-11-17)
+
+#14  Other app 5 (name withheld)  (score 3)
+       other Graph application permissions, no points (SynchronizationData-User.Upload, AuditLog.Read.All)
+    +1 no owner
+    +1 has a client secret
+    +1 no sign-in in the last 30 days (last: 2026-10-25)
+
+#15  Other app 6 (name withheld)  (score 2)
+       other Graph application permissions, no points (User.Read.All, AuditLog.Read.All)
+    +1 no owner
+    +1 has a client secret
+
+#16  Other app 7 (name withheld)  (score 2)
+    +2 delegated permissions granted for every user (Organization.ReadWrite.All, Directory.ReadWrite.All, Group.ReadWrite.All, User.ReadWrite.All, Application.ReadWrite.All and 3 more)
+       registered outside this tenant: owners and credentials not visible here
+
+#17  graph-reader  (score 1)
+       other Graph application permissions, no points (RoleManagement.Read.Directory, Directory.Read.All, IdentityRiskEvent.Read.All, AuditLog.Read.All, Policy.Read.All)
+    +1 no owner
+
+#18  Other app 8 (name withheld)  (score 1)
+    +1 no owner
+       no active credential
+
+#19  Other app 9 (name withheld)  (score 1)
+    +1 no owner
+       no active credential
+
+#20  Other app 10 (name withheld)  (score 1)
+    +1 no owner
+       no active credential
+
+#21  Other app 11 (name withheld)  (score 1)
+    +1 no owner
+       no active credential
+
+#22  Other app 12 (name withheld)  (score 1)
+       no active credential
+    +1 no sign-in in the last 30 days (last: none recorded)
+
+#23  Other app 13 (name withheld)  (score 1)
+    +1 no owner
+       no active credential
+
+#24  Other app 14 (name withheld)  (score 1)
+    +1 no owner
+       no active credential
+
+#25  Other app 15 (name withheld)  (score 1)
+    +1 no owner
+
+#26  Other app 16 (name withheld)  (score 1)
+    +1 no owner
+       no active credential
+
+#27  Other app 17 (name withheld)  (score 1)
+    +1 no owner
+       no active credential
+
+#28  Other app 18 (name withheld)  (score 1)
+    +1 no owner
+       no active credential
+
+#29  Other app 19 (name withheld)  (score 1)
+    +1 no owner
+       no active credential
+
+#30  Other app 20 (name withheld)  (score 1)
+    +1 no owner
+       no active credential
+
+#31  Other app 21 (name withheld)  (score 1)
+    +1 no owner
+       no active credential
+
+#32  Other app 22 (name withheld)  (score 1)
+    +1 no owner
+       no active credential
+
+#33  Other app 23 (name withheld)  (score 1)
+    +1 no owner
+       no active credential
+
+#34  Other app 24 (name withheld)  (score 1)
+    +1 no owner
+       no active credential
+
+#35  Other app 25 (name withheld)  (score 1)
+    +1 no owner
+       no active credential
+
+#36  Other app 26 (name withheld)  (score 1)
+    +1 no owner
+       no active credential
+
+#37  Other app 27 (name withheld)  (score 1)
+    +1 no owner
+       no active credential
+
+#38  Other app 28 (name withheld)  (score 1)
+    +1 no owner
+       no active credential
+
+#39  Other app 29 (name withheld)  (score 1)
+    +1 no owner
+       no active credential
+
+#40  Other app 30 (name withheld)  (score 1)
+    +1 no owner
+       no active credential
+
+#41  Other app 31 (name withheld)  (score 1)
+    +1 no owner
+       no active credential
+
+#42  Other app 32 (name withheld)  (score 1)
+    +1 no owner
+       no active credential
+
+#43  Other app 33 (name withheld)  (score 1)
+    +1 no owner
+       no active credential
+
+#44  Other app 34 (name withheld)  (score 1)
+    +1 no owner
+       no active credential
+
+#45  Other app 35 (name withheld)  (score 1)
+    +1 no owner
+       no active credential
+
+#46  Other app 36 (name withheld)  (score 1)
+    +1 no owner
+       no active credential
+
+#47  Other app 37 (name withheld)  (score 1)
+    +1 no owner
+       no active credential
+
+#48  Other app 38 (name withheld)  (score 1)
+    +1 no owner
+       no active credential
+
+#49  Other app 39 (name withheld)  (score 1)
+    +1 no owner
+       no active credential
+
+#50  Other app 40 (name withheld)  (score 1)
+    +1 no owner
+       no active credential
+
+=== 4. Who can consent to apps ===
+User consent: Let Microsoft manage consent settings (Microsoft's recommended setting).
+Policies assigned: ManagePermissionGrantsForSelf.microsoft-user-default-allow-consent-apps, ManagePermissionGrantsForSelf.microsoft-user-default-recommended
+Admin consent requests (users can ask an admin to approve an app): on
+
+=== 5. Summary ===
+Apps scored: 56. Scored above 0: 50. Scored 0 (not listed): 6.
+Names withheld in this output: 46. Their scores are counted above.
+Highest score: 8 (fin-sync, hr-sync, managedenvironments-ar-tenant-connector-ame, ProvisioningHealthPME)
+Private copy with all real names: C:\Users\PC\tenant-data\reports\risky-apps-full.csv

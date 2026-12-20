@@ -1,0 +1,67 @@
+
+=== 1. Links the script follows ===
+- holds, or is eligible through PIM for, one of these roles (tenant-wide only):
+  Global Administrator, Privileged Role Administrator, Privileged Authentication Administrator,
+  Application Administrator, Cloud Application Administrator
+- Privileged Role Administrator            -> can assign Global Administrator to anyone
+- Privileged Authentication Administrator  -> can reset the password and sign-in methods of any Global Administrator
+- Application or Cloud Application Admin   -> can add credentials to any app registration, then act as that app
+- owns an app registration                 -> can add credentials to it, then act as that app
+- app has RoleManagement.ReadWrite.Directory -> can assign Global Administrator
+- app has AppRoleAssignment.ReadWrite.All  -> can grant itself RoleManagement.ReadWrite.Directory
+- app has Application.ReadWrite.All        -> can add credentials to any other app registration
+- is a member of, or owns, a group that holds one of the roles above
+
+=== 2. What was read ===
+Holders of Global Administrator (active or eligible, tenant-wide): 11
+Holders of Privileged Role Administrator (active or eligible, tenant-wide): 1
+Holders of Privileged Authentication Administrator (active or eligible, tenant-wide): 1
+Holders of Application Administrator (active or eligible, tenant-wide): 1
+Holders of Cloud Application Administrator (active or eligible, tenant-wide): 1
+Groups that hold one of these roles:                       1
+App registrations in this tenant:                          49
+Owner links to app registrations:                          12
+Graph permissions that lead on (see section 1):            4
+Links in total:                                            128
+
+=== 3. People who can reach Global Administrator without holding it ===
+
+Chris (Just-in-Time Admin)  (1 step)
+    Chris (Just-in-Time Admin)  --is eligible through PIM for-->  Global Administrator
+
+Finance Analyst  (2 steps)
+    Finance Analyst  --owns, so can add credentials to-->  fin-sync
+    fin-sync  --has AppRoleAssignment.ReadWrite.All, so can grant itself RoleManagement.ReadWrite.Directory and assign-->  Global Administrator
+
+Service Desk Analyst  (2 steps)
+    Service Desk Analyst  --is eligible through PIM for-->  Privileged Authentication Administrator
+    Privileged Authentication Administrator  --can reset the password and sign-in methods of any-->  Global Administrator
+
+Chris (App Operations)  (3 steps)
+    Chris (App Operations)  --holds-->  Cloud Application Administrator
+    Cloud Application Administrator  --can add credentials to any app registration, including-->  fin-sync
+    fin-sync  --has AppRoleAssignment.ReadWrite.All, so can grant itself RoleManagement.ReadWrite.Directory and assign-->  Global Administrator
+
+Operations Coordinator  (3 steps)
+    Operations Coordinator  --owns, so can add members to-->  IT Platform Team
+    IT Platform Team  --is eligible through PIM for-->  Privileged Role Administrator
+    Privileged Role Administrator  --can assign Global Administrator to anyone-->  Global Administrator
+
+Uwimana Christian (Admin)  (3 steps)
+    Uwimana Christian (Admin)  --holds-->  Application Administrator
+    Application Administrator  --can add credentials to any app registration, including-->  fin-sync
+    fin-sync  --has AppRoleAssignment.ReadWrite.All, so can grant itself RoleManagement.ReadWrite.Directory and assign-->  Global Administrator
+
+=== 4. Apps that can reach Global Administrator without holding it ===
+
+fin-sync  (1 step)
+    fin-sync  --has AppRoleAssignment.ReadWrite.All, so can grant itself RoleManagement.ReadWrite.Directory and assign-->  Global Administrator
+
+=== 5. Checked, and no path found within 4 steps ===
+Lab accounts and apps with no path: graph-reader, hr-sync, mail-archive, team-calendar
+Other identities with links but no path: 3
+
+=== 6. Summary ===
+Hold Global Administrator right now: 10
+Can reach it without holding it, each counted once: 6 people and 1 apps
+Shortest path: 1 step(s). Longest shortest path: 3 steps (search limit 4).
